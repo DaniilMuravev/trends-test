@@ -9,7 +9,7 @@
 :root[data-theme="dark"]{--bg:#121114;--card:#1C1B1F;--fg:#F2F0EC;--mut:#9C98A2;--line:#2C2A30;--acc:#FF6A4D;--acc-fg:#121114;--chip:#26242A;--shade:rgba(0,0,0,.6);--ok:#4CC27E;--no:#FF7A6B;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;text-align:center}
 .sub{color:var(--mut);margin:0 auto 24px;max-width:560px;text-align:center}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:24px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5}
@@ -18,7 +18,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;letter-spacin
 .tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .tab[aria-selected="true"] span{color:inherit;opacity:.6}
 .lead{margin:0 auto 18px;color:var(--mut);max-width:620px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,230px));justify-content:center;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,200px));justify-content:center;gap:14px}
 @media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--chip);cursor:pointer;border:0;padding:0;color:#fff;text-align:left;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .tile:hover{transform:translateY(-3px)}
@@ -37,6 +37,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;letter-spacin
 .mock.fight{background:radial-gradient(90% 60% at 50% 15%,#FFD86B,#D9472B 45%,#1A1014)}
 .mock.exp{background:linear-gradient(180deg,#8C949E 0 50%,#16B3C6 50%)}
 .mock.cam{background:#2A2A2A;filter:grayscale(1);font-family:ui-monospace,Menlo,Consolas,monospace}
+.mock.swap{background:linear-gradient(90deg,#3E5C7A 0 50%,#D9849B 50%)}
 .mock.y16{background:linear-gradient(160deg,#F7C6D9,#B9A3F2 50%,#6FB6E8)}
 .mock big{font-size:40px;font-weight:800;line-height:1}
 /* task 2 */
@@ -100,7 +101,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;letter-spacin
   </div>
 
   <section id="t1" hidden>
-    <p class="lead">4 карточки на главную. В превью референс из тиктока, по тапу промпт и разбор</p>
+    <p class="lead">5 карточек на главную. В превью референс из тиктока, по тапу промпт и разбор</p>
     <div class="grid" id="g1"></div>
   </section>
 
@@ -159,7 +160,14 @@ const T1 = [
    prompts:[
     ["Кадр","Full-body photo of the person (or pet) from the upload, wearing comically long pointy shoes, standing on an empty street or in a hallway, low camera angle, vertical 9:16"],
     ["Видео","Very low angle phone camera on the ground. The character kicks one long pointy shoe toward the lens, then crouches and points at the camera with a sly grin, then stands up and bounces from one foot to the other in rhythm, one arm raised high with a bent wrist, the other hand stretched forward, like a small funny fairy-tale goblin from an old movie. Friends behind copy the moves if there are several people. 15 seconds"]],
-   why:["Простое движение, понятно с первого прыжка","Острые ботинки дают абсурд, ради которого досматривают","Работает на питомцах: кот в ботинках с носами сам просится в сторис"]}
+   why:["Простое движение, понятно с первого прыжка","Острые ботинки дают абсурд, ради которого досматривают","Работает на питомцах: кот в ботинках с носами сам просится в сторис"]},
+  {id:"swap", t:"Ты в женской версии", mech:"фото", stage:"вечный", vids:[], links:[], mock:["swap","Он / Она","та же улыбка"], prev:"swap",
+   what:"Грузишь селфи и получаешь себя противоположного пола. Черты лица, взгляд и улыбка те же, меняется все остальное. Парни видят себя девушками, девушки парнями",
+   upload:"1 селфи анфас, лицо хорошо видно. Можно друга или любимого персонажа",
+   sound:"",
+   prompts:[
+    ["Фото","Transform the person from the photo into the opposite gender. Keep the same face structure, eye color, skin tone, expression, pose, background and lighting so the person is clearly recognizable. Change only the hairstyle, facial hair, makeup and subtle facial features. Photorealistic, same framing as the original"]],
+   why:["Вечная тема: FaceApp разогнал ее в 2019-м, и с тех пор она возвращается с каждой новой моделью","Ограничена только качеством нейронки и промптом: чем лучше модель держит лицо, тем точнее и смешнее результат","Работает в обе стороны: парни в женской версии, девушки в мужской"]}
 ];
 
 const T3 = [
@@ -223,6 +231,7 @@ const GO = {
   tietoe:"В чат с друзьями и в сторис. С котом это готовый повод написать «смотри, что он умеет»",
   exp:"Из Тая в сторис как флекс. Из Химок в чат друзьям, которые улетели: «а у меня вот так»",
   y2017:"В чат с друзьями со школы: «мы такими были». В сторис каруселью «я сейчас / я в 2017»",
+  swap:"В чат с друзьями: «смотрите, какая я». Друзья тут же делают свою и кидают в ответ",
   intercom:"В домовой и семейный чаты: выглядит как настоящая запись с камеры, поэтому сначала верят, потом смеются"
 };
 const $=s=>document.querySelector(s);
@@ -231,6 +240,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function tile(c,i,hint){
   let bg;
   if(c.vids.length) bg=`<video class="poster" src="v/${c.vids[0][0]}.mp4" poster="v/${c.vids[0][0]}.jpg" muted loop playsinline autoplay preload="metadata"></video>`;
+  else if(c.prev) bg=`<img class="poster" src="v/${c.prev}.jpg" alt="">`;
   else if(c.img) bg=`<img class="poster" src="v/${c.img[1]}.jpg" alt="">`;
   else if(c.id==="sixseven") bg=`<div class="poster sixseven"><b>6·7</b></div>`;
   else bg=`<div class="poster mock ${c.mock[0]}"><big>${c.mock[1]}</big><span>${esc(c.mock[2])}</span></div>`;
@@ -248,6 +258,7 @@ function media(c){
     const refs=c.vids.length>1?`<div class="refs">${c.vids.map((v,k)=>`<button data-v="${v[0]}" aria-pressed="${k===0}">${esc(v[1])}</button>`).join("")}</div>`:"";
     return `<video id="sv" src="v/${c.vids[0][0]}.mp4" poster="v/${c.vids[0][0]}.jpg" controls playsinline loop></video>${refs}`;
   }
+  if(c.prev) return `<img class="mockbox" src="v/${c.prev}.jpg" alt="превью">`;
   if(c.img) return `<img class="mockbox" style="aspect-ratio:1/1" src="v/${c.img[1]}.jpg" alt="результат">`;
   if(c.id==="sixseven") return `<div class="mockbox poster sixseven"><b>6·7</b></div>`;
   return `<div class="mockbox poster mock ${c.mock[0]}"><big>${c.mock[1]}</big><span>${esc(c.mock[2])}</span></div>`;
