@@ -1,0 +1,290 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Тренды для главной</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1EC;--card:#FFFFFF;--fg:#17161A;--mut:#6E6A73;--line:#E2DED6;--acc:#FF4D2E;--acc-fg:#FFFFFF;--chip:#ECE8E0;--shade:rgba(20,18,24,.45);--ok:#1F8A4C;--no:#C0392B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121114;--card:#1C1B1F;--fg:#F2F0EC;--mut:#9C98A2;--line:#2C2A30;--acc:#FF6A4D;--acc-fg:#121114;--chip:#26242A;--shade:rgba(0,0,0,.6);--ok:#4CC27E;--no:#FF7A6B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121114;--card:#1C1B1F;--fg:#F2F0EC;--mut:#9C98A2;--line:#2C2A30;--acc:#FF6A4D;--acc-fg:#121114;--chip:#26242A;--shade:rgba(0,0,0,.6);--ok:#4CC27E;--no:#FF7A6B;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:560px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-weight:500;padding:9px 14px;border-radius:999px;cursor:pointer}
+.tab span{color:var(--mut);margin-right:6px}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tab[aria-selected="true"] span{color:inherit;opacity:.6}
+.lead{margin:0 0 18px;color:var(--mut);max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--chip);cursor:pointer;border:0;padding:0;color:#fff;text-align:left;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:translateY(-3px)}
+.tile video,.tile .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.78))}
+.tile .meta{position:absolute;left:12px;right:12px;bottom:12px;z-index:2}
+.tile .n{font-size:12px;opacity:.75}
+.tile .t{font-weight:600;font-size:16px;line-height:1.2;margin-top:2px}
+.tile .tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:500;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.tile.hint{animation:nudge 2.4s cubic-bezier(.3,1.6,.5,1) .8s 2}
+@keyframes nudge{0%,60%,100%{transform:none}70%{transform:scale(1.035)}80%{transform:scale(.985)}90%{transform:scale(1.01)}}
+.tile .tap{position:absolute;top:10px;right:10px;z-index:2;font-size:11px;font-weight:500;background:var(--acc);color:#fff;padding:4px 9px;border-radius:999px}
+.sixseven{background:radial-gradient(120% 80% at 30% 20%,#FF8A3D,#E0263F 55%,#5B1A6B);display:flex;align-items:center;justify-content:center}
+.sixseven b{font-size:74px;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1;transform:rotate(-6deg)}
+.mock{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#fff;text-align:center;padding:16px}
+.mock.fight{background:radial-gradient(90% 60% at 50% 15%,#FFD86B,#D9472B 45%,#1A1014)}
+.mock.exp{background:linear-gradient(180deg,#8C949E 0 50%,#16B3C6 50%)}
+.mock.cam{background:#2A2A2A;filter:grayscale(1);font-family:ui-monospace,Menlo,Consolas,monospace}
+.mock.y16{background:linear-gradient(160deg,#F7C6D9,#B9A3F2 50%,#6FB6E8)}
+.mock big{font-size:40px;font-weight:800;line-height:1}
+/* task 2 */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.col h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.col.no .dot{background:var(--no)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;min-width:0}
+.item a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.item a:hover{border-color:var(--acc)}
+.item .what{color:var(--mut);font-size:13px;margin:4px 0 8px}
+.item p{margin:0}
+/* sheet */
+.veil{position:fixed;inset:0;background:var(--shade);z-index:20;opacity:0;transition:opacity .25s}
+.veil.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:22px 22px 0 0;max-height:92vh;overflow:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1.05);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+.sheet.on{transform:none}
+@media (min-width:820px){.sheet{left:50%;right:auto;width:780px;margin-left:-390px;bottom:4vh;border-radius:22px;max-height:88vh}}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.x{position:absolute;top:12px;right:14px;border:0;background:var(--chip);color:var(--fg);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+.sh{display:grid;grid-template-columns:220px 1fr;gap:20px}
+@media (max-width:620px){.sh{grid-template-columns:1fr}}
+.sh .media{min-width:0}
+.sh .media video,.sh .media .mockbox{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;object-fit:cover;display:block}
+.sh .media .mockbox{position:relative;overflow:hidden}
+@media (max-width:620px){.sh .media video,.sh .media .mockbox{max-width:240px;margin:0 auto}}
+.refs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.refs button,.refs a{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:4px 10px;border-radius:999px;cursor:pointer;text-decoration:none}
+.refs button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.body{min-width:0}
+.body h3{font-size:24px;line-height:1.15;margin:4px 40px 6px 0;font-weight:800;letter-spacing:-.01em}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:12px;background:var(--chip);padding:3px 9px;border-radius:999px}
+.chip.st{background:var(--acc);color:var(--acc-fg)}
+.blk{margin:14px 0}
+.blk h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}
+.blk p{margin:0}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.ba div{aspect-ratio:3/4;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:8px;background:var(--chip);color:var(--mut)}
+.ba .after{background:var(--fg);color:var(--bg)}
+.ba img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.step .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-size:12px;color:var(--mut)}
+.step code{display:block;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+.cp{font:inherit;font-size:12px;border:0;background:var(--chip);color:var(--fg);padding:3px 10px;border-radius:999px;cursor:pointer}
+.why li{margin-bottom:4px}
+.why{margin:0;padding-left:18px}
+.foot{margin-top:36px;color:var(--mut);font-size:13px}
+</style>
+
+<div class="wrap">
+  <h1>Тренды для главной</h1>
+  <p class="sub">Тестовое: тренды РФ на сейчас, отбор из ViralRemix и свои форматы. Нажми на карточку, внутри промпт, что грузит юзер и почему зайдет</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="t1"><span>1</span>Тренды РФ</button>
+    <button class="tab" role="tab" data-t="t2"><span>2</span>Отбор ViralRemix</button>
+    <button class="tab" role="tab" data-t="t3"><span>3</span>Свои форматы</button>
+  </div>
+
+  <section id="t1" hidden>
+    <p class="lead">4 карточки на главную. В превью референс из тиктока, по тапу промпт и разбор</p>
+    <div class="grid" id="g1"></div>
+  </section>
+
+  <section id="t2" hidden>
+    <p class="lead">Все карточки из каталога ViralRemix</p>
+    <div class="cols">
+      <div class="col"><h2><i class="dot"></i>Размещать</h2><div id="yes"></div></div>
+      <div class="col no"><h2><i class="dot"></i>Не размещать</h2><div id="no"></div></div>
+    </div>
+  </section>
+
+  <section id="t3" hidden>
+    <p class="lead">Видео-тренд, фото-тренд и запасной видео-тренд. Внутри фото до, результат и промпт</p>
+    <div class="grid" id="g3"></div>
+  </section>
+</div>
+
+<div class="veil" id="veil" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden>
+  <div class="grab"></div>
+  <button class="x" id="x" aria-label="Закрыть">×</button>
+  <div id="sc"></div>
+</div>
+
+<script>
+const T1 = [
+  {id:"ural", t:"Урал Mountains", mech:"танец", stage:"растет", vids:[["ural","референс"]],
+   links:[["движения","https://vt.tiktok.com/ZSshRkcpC/"],["версия 2","https://vt.tiktok.com/ZSsrE2yHm/"]],
+   what:"Первые 7 секунд двое стоят лицом в камеру с каменными лицами и говорят пафосные фразы: «Скажи своим, что мы уже идем. Понял?», «Это не твой район», «Теперь мой». Потом врубается трек, и на бите идут движения, которые уже залетали в «Я тебя могну»",
+   upload:"1–2 фото в полный рост. Вдвоем повторяют чаще, но можно и одному: тогда все фразы говоришь сам в камеру",
+   sound:"Ural Mountains, оригинальный звук тренда",
+   prompts:[
+    ["Кадр","Full-body photo of the person(s) from the uploaded images standing in a snowy courtyard of a Russian Stalin-era apartment block at night, warm lit windows behind, street lamps, puffer jackets, phone camera at chest height, vertical 9:16, realistic"],
+    ["Видео","0–7 s: both stand still side by side facing the camera with dead serious faces, hands in pockets. Person 1 says in Russian: 'Скажи своим, что мы уже идем. Понял?', then 'Это не твой район'. Person 2 adds: 'Теперь мой'. If there is one person, they say all the lines alone. At 7 s the beat drops and they start simple moves on the beat: swing arms in front of the chest, raise one hand up, step side to side, small shoulder shimmy. Real phone footage at night, snow on the ground, 13 seconds"]],
+   why:["Тренд растет прямо сейчас","Пафос, а потом резко танец: на этом контрасте и досматривают","Снято в русском дворе: свое, узнаваемое, без перевода","Движения простые, повторить можно с первого раза","Зима на дворе, картинка совпадает с тем, что за окном"]},
+  {id:"buster", t:"Она моя девушка", mech:"дуэт", stage:"растет", vids:[["buster","референс"]], links:[],
+   what:"Селфи в зеркало. Девушка запрыгнула парню на спину, он говорит в камеру, что это его девушка. Потом переводит телефон на нее, у нее реакция, и обратно на себя",
+   upload:"2 фото: себя и того, кого представляешь: девушку, друга, кота и так далее",
+   sound:"голос из оригинала с Бустером",
+   prompts:[
+    ["Кадр","Mirror selfie in a bright apartment hallway: the person from photo 1 holds a phone, the person (or pet) from photo 2 rides piggyback on their back, arms around their neck, vertical 9:16, realistic smartphone photo"],
+    ["Видео","0–6 s: person 1 looks into the mirror and talks to the camera, saying proudly 'she is my girlfriend'. 6–10 s: they turn the phone toward person 2 on their back, who makes a playful face and puts a finger to the lips. Last second: the phone swings back to person 1. Handheld mirror selfie, natural light, 11 seconds"]],
+   why:["Звук на английском, но сейчас он популярен","В оригинале Бустер, его знает вся аудитория 16–25. Знакомое лицо сразу дает доверие: хочется так же","Формат сам просит переделку: «это моя девушка» про друга или кота",'Дуэт значит два человека в кадре и сразу повод отметить второго']},
+  {id:"charli", t:"Now I wanna see it", mech:"дуэт", stage:"пик", vids:[["charli","референс"]], links:[["оригинал","https://vt.tiktok.com/ZSshBfsrb/"]],
+   what:"Сначала все стоят. На бите один начинает колбаситься, потом показывает на другого, и тот тоже срывается. В конце колбасятся вместе",
+   upload:"1 фото или несколько: снимать можно одному или компанией. С парой, друзьями, мамой, питомцем",
+   sound:"Charli XCX",
+   prompts:[
+    ["Кадр","The two people from the uploaded photos standing side by side in a home kitchen, full body, vertical 9:16, realistic"],
+    ["Видео","Everyone stands still facing the camera for the first 4 seconds. On the beat, person 1 starts dancing wildly and chaotically, then points at person 2, who suddenly breaks into the same crazy dance. Final shot: everyone dances together. If there is one person, they point at the camera and keep dancing. Handheld phone footage, 14 seconds"]],
+   why:["Драматургия из трех частей понятна без слов","Сильный звук, его узнают с первых секунд","Второй человек в кадре дает повод отметить его и переслать"]},
+  {id:"tietoe", t:"Тайтоу", mech:"танец", stage:"растет", vids:[["tietoe_1","референс 1"],["tietoe_2","референс 2"]], links:[["оригинал","https://vt.tiktok.com/ZSshBVwge/"]],
+   what:"Оригинал из старого фильма: маленький смешной человечек в огромных острых туфлях, в духе Румпельштильцхена, прыгает с ноги на ногу. В тиктоке повторяют компанией при камере снизу: пинок в камеру, присед с пальцем в камеру, потом прыжки с ноги на ногу: одна рука вверх, другая вперед. Под англоязычный трек",
+   upload:"1 фото в полный рост. Или питомец: на коте это смешнее всего",
+   sound:"Tie Toe, оригинальный звук тренда",
+   prompts:[
+    ["Кадр","Full-body photo of the person (or pet) from the upload, wearing comically long pointy shoes, standing on an empty street or in a hallway, low camera angle, vertical 9:16"],
+    ["Видео","Very low angle phone camera on the ground. The character kicks one long pointy shoe toward the lens, then crouches and points at the camera with a sly grin, then stands up and bounces from one foot to the other in rhythm, one arm raised high with a bent wrist, the other hand stretched forward, like a small funny fairy-tale goblin from an old movie. Friends behind copy the moves if there are several people. 15 seconds"]],
+   why:["Простое движение, понятно с первого прыжка","Острые ботинки дают абсурд, ради которого досматривают","Работает на питомцах: кот в ботинках с носами сам просится в сторис"]}
+];
+
+const T3 = [
+  {id:"exp", t:"Ожидание / реальность", mech:"видео", stage:"свой формат", vids:[], links:[], mock:["exp","Тай?","или Химки"],
+   what:"Два направления, юзер выбирает сам. Первое: ты на серой заснеженной улице, вздыхаешь, транзишн на бите, и ты уже в бассейне в Тае с коктейлем. Второе: ты в Тае с коктейлем, камера отъезжает, и оказывается, что это фотка на экране телефона, а сам ты едешь в маршрутке по Химкам",
+   upload:"В идеале 2 фото: лицо крупно и любое зимнее. Можно одно, тогда оба кадра строятся из него. Тело не нужно: в Тае ты в воде по плечи, зимой в пуховике",
+   sound:"зимний трек обрывается на летний",
+   before:"селфи", after:"ты в Тае или в маршрутке",
+   prompts:[
+    ["Кадр: зима","The person from photo 1 wearing a puffer jacket and a knit hat, standing on a grey slushy street of a Russian residential district, grey sky, wet snow, tired face, phone camera, vertical 9:16, realistic"],
+    ["Кадр: Тай","The person from photo 2 (or photo 1 if there is only one) in a turquoise infinity pool, water up to the shoulders so only the head and shoulders are visible, sunglasses on the head, a cocktail with a paper umbrella in hand, palm trees and the Thai sea behind, bright sun, selfie angle, vertical 9:16, realistic"],
+    ["Видео: серость → Тай","Start on the winter frame: the person sighs and looks into the camera. A snowflake hits the lens, whip-pan transition on the beat, cut to the Thailand frame: the person smiles, raises the cocktail and slowly sinks under the water. 8 seconds"],
+    ["Видео: Тай → Химки","Start on the Thailand frame: the person relaxes in the pool with a cocktail, smug. The camera slowly zooms out and reveals it is a photo on a phone screen. The phone is held by the same person in a puffer jacket sitting in a cold Russian minibus, foggy window, snow outside. They sigh and lock the phone. 8 seconds"]],
+   why:["Под Новый год все летят в Таиланд и Египет: флекс и зависть в одном видео","Два направления на любой случай: кто улетел, хвастается, кто остался, смеется над собой","Тело не нужно: в Тае ты в воде по плечи, зимой в пуховике. ИИ не гадает с пропорциями, и результат не стыдно выложить","Звук ломается вместе с картинкой: зимний трек обрывается на летний"]},
+  {id:"y2017", t:"Мой 2017", mech:"фото", stage:"свой формат", vids:[], links:[], mock:["y16","2017","мы крутые"], img:["y2017_before","y2017_after"],
+   what:"Загружаешь обычное фото, получаешь себя в 2017-м: уши из Snapchat, фильтр Valencia, спиннер, палка для селфи, подпись капсом. Плюс худи с огромным логотипом. Лицо и прическа остаются как на фото: главное, чтобы ты узнал себя",
+   upload:"1 фото, лучше селфи",
+   sound:"треки 2017-го при публикации: Грибы «Тает лед», Элджей и Feduk «Розовое вино»",
+   before:"селфи сейчас", after:"ты в 2017-м",
+   prompts:[
+    ["Фото","Recreate the person from the photo as a 2017 Instagram selfie. Keep the face, hairstyle and facial features exactly as in the original, the face is the main focus. Add: Snapchat dog-ears filter, warm Valencia filter, slightly low-res phone quality, oversized hoodie with a big logo, a fidget spinner in hand, selfie stick angle. Smug pose, caption bar 'МЫ КРУТЫЕ', square 1:1. No piercings, no hats, no jewelry"]],
+   why:["Хорошо забытое старое: 16–25 помнят 2017 из школы","Подается иронично, в духе «мы крутые»: над собой смеяться не стыдно","Пара «я сейчас / я в 2017» просится в карусель, а трек 2017-го добивает ностальгию"]},
+  {id:"intercom", t:"Камера домофона", mech:"видео", stage:"запасной", vids:[], links:[], mock:["cam","REC","01.01 06:12"],
+   what:"Черно-белая запись с камеры над подъездом, в углу дата и время. Ты делаешь что-то абсурдное и думаешь, что никто не видит. Формат давний: записи с камер наблюдения залетали прошлой зимой. Мы переносим его в наш двор, а весь прикол в сценах",
+   upload:"1 фото в полный рост и выбор сцены",
+   sound:"ветер и писк домофона",
+   list:{h:"Сцены", items:[
+    "31.12, 23:58: бежишь с тазиком оливье, домофон не открывается, ешь оливье прямо у двери",
+    "01.01, 06:12: возвращаешься в мишуре и шапке Деда Мороза и две минуты не можешь попасть ключом",
+    "03.01, 14:30: выносишь елку, как трофей, ставишь в сугроб и кланяешься камере",
+    "Поскальзываешься на крыльце, падаешь и встаешь в позу, будто так и задумано",
+    "Разбегаешься и бьешь сугроб, сугроб побеждает",
+    "03:47: танцуешь перед подъездом, уверенный, что никто не видит",
+    "Ждешь курьера: таймлапс, за час обрастаешь снегом и не двигаешься",
+    "Свой вариант: юзер пишет сцену текстом"]},
+   before:"фото", after:"ты на записи с камеры",
+   prompts:[
+    ["Видео","Black-and-white grainy intercom security camera footage, fisheye lens, high angle above the entrance of a Russian apartment building at night in winter, snow on the ground, timestamp in the corner '{дата и время}'. The person from the photo {сцена}. No music, only wind and an intercom beep, 8 seconds"]],
+   why:["Формат проверенный, поэтому это подстраховка, если основной не залетит","Домофонную камеру знает каждый, подача выглядит как правда","Провал с иронией: смеешься над собой, а не над другими","Сцены можно обновлять каждую неделю, и карточка не устаревает"]}
+];
+
+const YES = [
+  ["Tsundere Hmph","https://viralremix.org/tsundere-hmph","Руки в боки, топнуть, отвернуться с «хмф»","Понятная эмоция: легко считывается и просто в исполнении. Подходит под кучу ситуаций: обиделся на друга, на кота, на понедельник. Работает и с человеком, и с питомцем"],
+  ["GTA 6 Loading Screen","https://viralremix.org/gta-6-loading-screen","Фото превращается в экран загрузки GTA","GTA 6 вышла, хайп еще пару недель продержится, и пока он есть, это можно генерить. Механика простая: обычное фото становится обложкой игры. Подходит для себя, питомца и машины"],
+  ["Your Next Opponent Is You","https://viralremix.org/your-next-opponent-is-you","Темная сцена, голос объявляет следующий уровень, выходишь ты маленький","Музыка популярная, картинка сочная. Посыл считывается сразу, потому что слова простые. Вечная тема борьбы с самим собой, плюс оживает твоя детская фотка"],
+  ["Bad Aim Edit","https://viralremix.org/bad-aim-edit","Стреляешь из лука и мажешь, дальше черно-белая документалка про твой офисный день","Хук это долгое прицеливание и промах, а потом эдит, где ты крутой. Звук уже популярен под эдиты Патрика Джейна из «Менталиста». Здесь себя можно подставить везде, и в хук тоже. А хук можно придумать свой: сейчас многие специально косячат в банальном действии, будто так и задумано, а потом идет эдит, что они лучшие"],
+  ["Riding a Giant Cat","https://viralremix.org/riding-a-giant-cat","Ночная улица, ловишь огромного кота и уезжаешь на нем","Абсурдная ситуация, в которой можно побывать со своим питомцем или с кем-то еще. Мило и прикольно"]
+];
+const NO = [
+  ["Sheru Bhai AI","https://viralremix.org/sheru-bhai-ai","Лев в белом костюме хвастается яхтами и машинами","Озвучка на восточном языке, с нашей аудиторией не синкается. Персонаж и шутки живут вне контекста РФ, тренд просто не откликается. Получается кринж, которым не хочется делиться"],
+  ["Christmas Hug","https://viralremix.org/christmas-hug-trend","У елки к тебе подходит и обнимает тот, по кому скучаешь","Часто тот, по кому скучают, это умерший близкий. Значит, будет чернуха, и на главной она нам не нужна. Риск для бренда выше, чем отдача"],
+  ["Deck the Halls Dance","https://viralremix.org/deck-the-halls-dance","Танец вдвоем под рождественскую песню с рэп-битом","Кринж. Рождество у нас не популярно, Новый год круче, и американский рождественский микс тут не звучит"],
+  ["Oh My Carne Asada","https://viralremix.org/oh-my-carne-asada","Чихуахуа поет китайскую песню, которую слышат как «carne asada»","Шутка держится на том, что китайскую песню слышат как испанскую фразу. Нашей аудитории не смешно: ни языка, ни мема она не знает. Да и сделано так себе: фон яркий, а собака обычная, смотреть неприятно. Хука нет, не цепляет"],
+  ["Billy the Puppet Costume","https://viralremix.org/billy-the-puppet-costume","Тебя гримируют под куклу из «Пилы»","Тренд прошел вместе с Хэллоуином. Сейчас конец ноября, и карточка на главной покажет, что мы отстаем"]
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function tile(c,i,hint){
+  let bg;
+  if(c.vids.length) bg=`<video class="poster" src="v/${c.vids[0][0]}.mp4" poster="v/${c.vids[0][0]}.jpg" muted loop playsinline autoplay preload="metadata"></video>`;
+  else if(c.img) bg=`<img class="poster" src="v/${c.img[1]}.jpg" alt="">`;
+  else if(c.id==="sixseven") bg=`<div class="poster sixseven"><b>6·7</b></div>`;
+  else bg=`<div class="poster mock ${c.mock[0]}"><big>${c.mock[1]}</big><span>${esc(c.mock[2])}</span></div>`;
+  return `<button class="tile${hint?" hint":""}" data-id="${c.id}">${bg}${hint?'<span class="tap">нажми</span>':""}<div class="meta"><div class="n">${String(i+1).padStart(2,"0")}</div><div class="t">${esc(c.t)}</div><span class="tag">${esc(c.mech)}</span></div></button>`;
+}
+$("#g1").innerHTML=T1.map((c,i)=>tile(c,i,i===0)).join("");
+$("#g3").innerHTML=T3.map((c,i)=>tile(c,i,i===0)).join("");
+const item=([n,u,w,p])=>`<div class="item"><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a><div class="what">${esc(w)}</div><p>${esc(p)}</p></div>`;
+$("#yes").innerHTML=YES.map(item).join("");
+$("#no").innerHTML=NO.map(item).join("");
+
+const ALL=[...T1,...T3];
+function media(c){
+  if(c.vids.length){
+    const refs=c.vids.length>1?`<div class="refs">${c.vids.map((v,k)=>`<button data-v="${v[0]}" aria-pressed="${k===0}">${esc(v[1])}</button>`).join("")}</div>`:"";
+    return `<video id="sv" src="v/${c.vids[0][0]}.mp4" poster="v/${c.vids[0][0]}.jpg" controls playsinline loop></video>${refs}`;
+  }
+  if(c.img) return `<img class="mockbox" style="aspect-ratio:1/1" src="v/${c.img[1]}.jpg" alt="результат">`;
+  if(c.id==="sixseven") return `<div class="mockbox poster sixseven"><b>6·7</b></div>`;
+  return `<div class="mockbox poster mock ${c.mock[0]}"><big>${c.mock[1]}</big><span>${esc(c.mock[2])}</span></div>`;
+}
+function open(id){
+  const c=ALL.find(x=>x.id===id);
+  const links=c.links.length?`<div class="refs">${c.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("")}</div>`:"";
+  const ba=c.before?`<div class="blk"><h4>До → после</h4><div class="ba">${c.img?`<img src="v/${c.img[0]}.jpg" alt="до"><span>→</span><img src="v/${c.img[1]}.jpg" alt="после">`:`<div>${esc(c.before)}</div><span>→</span><div class="after">${esc(c.after)}</div>`}</div></div>`:"";
+  $("#sc").innerHTML=`<div class="sh"><div class="media">${media(c)}${links}</div><div class="body">
+    <h3>${esc(c.t)}</h3>
+    <div class="chips"><span class="chip st">${esc(c.stage)}</span><span class="chip">${esc(c.mech)}</span>${c.sound?`<span class="chip">♪ ${esc(c.sound)}</span>`:""}</div>
+    <div class="blk"><h4>Что происходит</h4><p>${esc(c.what)}</p></div>
+    <div class="blk"><h4>Что грузит юзер</h4><p>${esc(c.upload)}</p></div>
+    ${c.list?`<div class="blk"><h4>${esc(c.list.h)}</h4><ul class="why">${c.list.items.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:""}
+    ${ba}
+    <div class="blk"><h4>Промпт${c.prompts.length>1?", "+c.prompts.length+" запроса":""}</h4>${c.prompts.map((p,k)=>`<div class="step"><div class="hd"><span>${k+1}. ${esc(p[0])}</span><button class="cp" data-k="${k}">скопировать</button></div><code>${esc(p[1])}</code></div>`).join("")}</div>
+    <div class="blk"><h4>Почему зайдет</h4><ul class="why">${c.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
+  </div></div>`;
+  $("#sc").querySelectorAll(".cp").forEach(b=>b.onclick=()=>{
+    const txt=c.prompts[+b.dataset.k][1];
+    const done=()=>{b.textContent="скопировано";setTimeout(()=>b.textContent="скопировать",1400)};
+    try{navigator.clipboard.writeText(txt).then(done,()=>sel(b))}catch(e){sel(b)}
+  });
+  $("#sc").querySelectorAll(".refs button").forEach(b=>b.onclick=()=>{
+    const v=$("#sv");v.src=`v/${b.dataset.v}.mp4`;v.poster=`v/${b.dataset.v}.jpg`;v.play().catch(()=>{});
+    $("#sc").querySelectorAll(".refs button").forEach(o=>o.setAttribute("aria-pressed",o===b));
+  });
+  $("#veil").hidden=false;$("#sheet").hidden=false;
+  requestAnimationFrame(()=>{$("#veil").classList.add("on");$("#sheet").classList.add("on")});
+  const v=$("#sv");if(v){v.play().catch(()=>{})}
+}
+function sel(b){const r=document.createRange();r.selectNodeContents(b.closest(".step").querySelector("code"));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function close(){
+  const v=$("#sv");if(v)v.pause();
+  $("#veil").classList.remove("on");$("#sheet").classList.remove("on");
+  setTimeout(()=>{$("#veil").hidden=true;$("#sheet").hidden=true},400);
+}
+document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)open(t.dataset.id)});
+$("#veil").onclick=close;$("#x").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+function show(t){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  ["t1","t2","t3"].forEach(s=>document.getElementById(s).hidden=s!==t);
+  try{localStorage.setItem("tab",t)}catch(e){}
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.t));
+let st="t1";try{st=localStorage.getItem("tab")||"t1"}catch(e){}
+show(st);
+</script>
+</html>
